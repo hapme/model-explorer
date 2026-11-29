@@ -1,0 +1,34 @@
+{
+  "name": "model-explorer",
+  "displayName": "Model Explorer",
+  "description": "Inspect metadata in local SafeTensors checkpoints.",
+  "version": "0.1.0",
+  "publisher": "vicky-local",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Visualization"],
+  "main": "./src/extension.js",
+  "extensionKind": ["workspace"],
+  "capabilities": {
+    "virtualWorkspaces": false,
+    "untrustedWorkspaces": { "supported": true }
+  },
+  "contributes": {
+    "commands": [
+      { "command": "modelExplorer.open", "title": "Open Checkpoint", "category": "Model Explorer" }
+    ],
+    "customEditors": [
+      {
+        "viewType": "modelExplorer.checkpoint",
+        "displayName": "Model Explorer",
+        "selector": [{ "filenamePattern": "*.safetensors" }],
+        "priority": "default"
+      },
+      {
+        "viewType": "modelExplorer.checkpointIndex",
+        "displayName": "Model Explorer",
+        "selector": [{ "filenamePattern": "*.safetensors.index.json" }],
+        "priority": "option"
+      }
+    ]
+  }
+}

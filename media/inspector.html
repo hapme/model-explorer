@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {{source}}; script-src {{source}};">
+  <link rel="stylesheet" href="{{style}}">
+  <script src="{{script}}" defer></script>
+  <title>Model Explorer</title>
+</head>
+<body>
+  <p id="loading" role="status">Reading checkpoint metadata…</p>
+  <p id="error" role="alert" hidden></p>
+  <main id="explorer" hidden>
+    <header>
+      <p id="format">SafeTensors</p>
+      <h1 id="filename"></h1>
+      <p id="scope" hidden></p>
+      <dl id="summary" class="summary"></dl>
+      <details id="config" hidden>
+        <summary>Model configuration</summary>
+        <dl id="config-fields" class="facts"></dl>
+      </details>
+      <p id="warning" hidden></p>
+    </header>
+    <div class="workspace">
+      <nav class="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title">Architecture</h2>
+        <div class="groups" id="groups"></div>
+      </nav>
+      <section class="browser" aria-label="Tensors">
+        <div class="filters">
+          <label>Search tensors <input id="search" type="search" placeholder="Name, dtype, or group"></label>
+        </div>
+        <nav class="pages" aria-label="Tensor pages">
+          <p id="results" role="status"></p>
+          <div>
+            <button type="button" id="previous">Previous</button>
+            <button type="button" id="next">Next</button>
+          </div>
+        </nav>
+        <div class="list" id="tensors" aria-label="Tensor list"></div>
+      </section>
+      <aside class="detail" aria-labelledby="detail-title">
+        <h2 id="detail-title">Tensor details</h2>
+        <div id="selection" aria-live="polite">
+          <p id="tensor-name"></p>
+          <dl id="tensor-fields" class="facts"></dl>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
