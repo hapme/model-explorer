@@ -6,6 +6,8 @@ Their training data differs only in the opening phrase, “Once upon a time” o
 “Long, long ago.” The validation set here supplies fresh adapter training
 examples, and a disjoint 128-story sample supplies our continuation check.
 
+Start with the [hands-on walkthrough](HANDS-ON.md) to train an adapter and try your own opening.
+
 ## Run it
 
 With Python 3.12, create an environment and install the dependencies in
